@@ -1,0 +1,39 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+
+        // مسیر Flutter SDK برای پیدا کردن پلاگین Flutter
+        def flutterSdkPath = null
+        def localPropertiesFile = new File(rootDir, "local.properties")
+        if (localPropertiesFile.exists()) {
+            def properties = new Properties()
+            localPropertiesFile.withReader("UTF-8") { reader -> properties.load(reader) }
+            flutterSdkPath = properties.getProperty("flutter.sdk")
+        }
+        if (flutterSdkPath != null) {
+            maven {
+                url = "${flutterSdkPath}/packages/flutter_tools/gradle"
+            }
+        }
+    }
+
+    plugins {
+        id "com.android.application" version "8.3.2"
+        id "org.jetbrains.kotlin.android" version "1.9.24"
+        id "com.google.gms.google-services" version "4.4.0"
+        id "dev.flutter.flutter-gradle-plugin" 
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "WhatsUp"
+include(":app")
